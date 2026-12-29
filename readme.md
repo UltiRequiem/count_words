@@ -28,8 +28,8 @@ Counts the number of words in a string.
 #### Parameters
 
 - `text` (string): The text to count words in
-- `separator` (string, optional): The separator between words. Defaults to `" "`
-  (space)
+- `separator` (string, optional) matches a literal string. If omitted, any run of
+  whitespace separates words. An empty separator keeps the text together.
 
 #### Returns
 
@@ -44,6 +44,7 @@ countWords("Hey, my name is Eliaz."); // 5
 
 // Handles multiple spaces
 countWords("Hello        World"); // 2
+countWords("Hello \n\tWorld"); // 2
 countWords("  Hey  "); // 1
 
 // Empty strings
@@ -52,6 +53,7 @@ countWords("   "); // 0
 
 // Custom separator
 countWords("apple,banana,orange", ","); // 3
+countWords("::apple::::banana::", "::"); // 2
 ```
 
 ## Support
