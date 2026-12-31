@@ -56,6 +56,14 @@ countWords("apple,banana,orange", ","); // 3
 countWords("::apple::::banana::", "::"); // 2
 ```
 
+## Benchmarks
+
+Run `pnpm bench` on Node.js 24 to compare the working tree with v1.0.10.
+The [benchmark](examples/bench.ts) checks both word counts, warms up each
+implementation twice, then reports the median time per call over 11 batches.
+Compare timings for rows with matching counts. The other rows show cases
+where v1.0.10 miscounts words.
+
 ## Support
 
 Open an Issue, I will check it as soon as possible 👀
