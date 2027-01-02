@@ -1,11 +1,11 @@
 /**
  * Counts the number of words in a string.
  *
- * This function counts words by splitting on a separator (default is space).
- * It handles multiple consecutive separators correctly and trims whitespace.
+ * By default, whitespace separates words. A custom separator is matched
+ * literally. Leading, trailing, and repeated separators create no extra words.
  *
  * @param text - The text to count words in
- * @param separetor - The separator between words (default: " ")
+ * @param separator - Optional literal string between words
  * @returns The number of words found in the text
  *
  * @example
@@ -17,34 +17,14 @@
  * countWords("apple,banana,orange", ","); // 3
  * ```
  */
-export function countWords(text: string, separetor = " "): number {
-  let count = 1;
-
-  // TODO: @ultirequiem should be able to remove this working with state
-  // This is fasth enough tho
-  text = text.trim();
-
-  if (text.length === 0) {
+export function countWords(text: string, separator?: string): number {
+  if (text.trim().length === 0) {
     return 0;
   }
 
-  let previous = "";
-
-  for (const chunk of text) {
-    const prev = previous;
-
-    previous = chunk;
-
-    if (chunk !== separetor) {
-      continue;
-    } else {
-      if (prev === chunk) {
-        continue;
-      }
-    }
-
-    count++;
+  if (separator === "") {
+    return 1;
   }
 
-  return count;
+  return text.split(separator ?? /\s+/u).filter(Boolean).length;
 }

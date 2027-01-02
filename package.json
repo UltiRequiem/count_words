@@ -30,6 +30,7 @@
     "url": "git+https://github.com/UltiRequiem/count_words.git"
   },
   "scripts": {
+    "bench": "node examples/bench.ts",
     "build": "tsc",
     "lint": "eslint 'src/**/*.ts' && prettier --check 'src/**/*.ts'",
     "fmt": "prettier --write 'src/**/*.ts'",
